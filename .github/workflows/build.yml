@@ -57,16 +57,6 @@ jobs:
           df -h
       - name: Verify macOS build dependencies
         run: bash ci/prepare_macos.sh
-      - name: Validate Telegram login credentials
-        run: |
-          python3 - <<'PY'
-          import os, re
-          api_id = os.environ.get('TELEGRAM_API_ID', '').strip()
-          api_hash = os.environ.get('TELEGRAM_API_HASH', '').strip()
-          if not api_id.isdigit() or int(api_id) <= 0 or not re.fullmatch(r'[0-9a-fA-F]{32}', api_hash):
-              raise SystemExit('Set TELEGRAM_API_ID and TELEGRAM_API_HASH in the repository Actions secrets before building.')
-          print('Telegram API credentials are configured; values are hidden.')
-          PY
       - name: Fetch pinned Telegram source
         run: |
           set -euo pipefail
@@ -88,6 +78,16 @@ jobs:
             python3 ci/preflight.py telegram
             python3 ci/test_models.py telegram | tee "$RUNNER_TEMP/ayu-tests.log"
           } 2>&1 | tee "$RUNNER_TEMP/ayu-checks.log"
+      - name: Validate Telegram login credentials
+        run: |
+          python3 - <<'PY'
+          import os, re
+          api_id = os.environ.get('TELEGRAM_API_ID', '').strip()
+          api_hash = os.environ.get('TELEGRAM_API_HASH', '').strip()
+          if not api_id.isdigit() or int(api_id) <= 0 or not re.fullmatch(r'[0-9a-fA-F]{32}', api_hash):
+              raise SystemExit('Set TELEGRAM_API_ID and TELEGRAM_API_HASH in the repository Actions secrets before building.')
+          print('Telegram API credentials are configured; values are hidden.')
+          PY
       - name: Fetch pinned native dependencies
         if: github.event_name == 'push' || inputs.native_build
         run: |
