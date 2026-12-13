@@ -1,0 +1,574 @@
+{
+  "badges": [
+    {
+      "documentId": 5341356487631448969,
+      "id": 8276132300,
+      "title": "(name) является членом команды разработчиков VoidGram (femboy ebany syka.)",
+      "gifts": [
+        {
+          "giftId": 5868659926187901653,
+          "kind": "unique",
+          "date": 1793702657,
+          "title": "Loot Bag",
+          "model": "City Life",
+          "pattern": "Viking Shield",
+          "backdrop": "Lavender",
+          "number": 52
+        },
+        {
+          "giftId": 6003373314888696650,
+          "kind": "plain",
+          "date": 1793703060
+        },
+        {
+          "giftId": 5818708013426410448,
+          "kind": "plain",
+          "date": 1793740807,
+          "text": "Иди улучши"
+        },
+        {
+          "giftId": 5834651202612102354,
+          "kind": "unique",
+          "date": 1793744669,
+          "model": "Lovestruck",
+          "pattern": "Ghost",
+          "backdrop": "Pistachio",
+          "number": 67616,
+          "fromId": 7864640050
+        }
+      ]
+    },
+    {
+      "documentId": 5427142467889702968,
+      "id": 7556953433,
+      "label": {
+        "kind": "developer",
+        "text": "Этот человек — разработчик VoidGram"
+      },
+      "title": "(name) является членом команды разработчиков VoidGram"
+    },
+    {
+      "documentId": 5413377634576937094,
+      "id": 7864640050,
+      "title": "(name) — создатель VoidGram.",
+      "gifts": [
+        {
+          "giftId": 5915521180483191380,
+          "kind": "unique",
+          "date": 1793745874,
+          "title": "Durov’s Cap",
+          "model": "Shadow",
+          "pattern": "Spades",
+          "backdrop": "Black",
+          "number": 444
+        },
+        {
+          "giftId": 6046499901846586791,
+          "kind": "unique",
+          "date": 1793745964,
+          "title": "Intelligence Cup",
+          "model": "Gold",
+          "pattern": "Star Crown",
+          "backdrop": "Black",
+          "number": 555
+        },
+        {
+          "giftId": 5832279504491381684,
+          "kind": "unique",
+          "date": 1793746043,
+          "title": "Resistance Dog",
+          "model": "Cosa Nostra",
+          "pattern": "Paw",
+          "backdrop": "Black",
+          "number": 666
+        },
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793746148,
+          "title": "Plush Pepe",
+          "model": "X-Ray",
+          "pattern": "Sparks",
+          "backdrop": "Black",
+          "number": 777
+        },
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793746207,
+          "title": "Plush Pepe",
+          "model": "Sketchy",
+          "pattern": "Cat Mask",
+          "backdrop": "Black",
+          "number": 888
+        },
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793746253,
+          "title": "Plush Pepe",
+          "model": "Emo Boi",
+          "pattern": "Clubs",
+          "backdrop": "Black",
+          "number": 999
+        }
+      ]
+    },
+    {
+      "documentId": 5416138353655458286,
+      "id": 8202789099,
+      "title": "Сам еблан"
+    },
+    {
+      "documentId": 5203934945956879908,
+      "id": 7754143736,
+      "title": "автостопом по фазе сна",
+      "gifts": [
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793727226,
+          "text": "67",
+          "model": "Hothead",
+          "pattern": "Money Bag",
+          "backdrop": "Grape",
+          "number": 23592,
+          "fromId": 7856557891
+        },
+        {
+          "giftId": 5868659926187901653,
+          "kind": "unique",
+          "date": 1793740874,
+          "title": "Loot Bag",
+          "model": "Nightmare",
+          "pattern": "Viper",
+          "backdrop": "Grape",
+          "number": 67
+        },
+        {
+          "giftId": 5834651202612102354,
+          "kind": "unique",
+          "date": 1793741103,
+          "title": "Durov’s Glasses",
+          "model": "Aliens",
+          "pattern": "Piranha",
+          "backdrop": "Black",
+          "number": 67
+        },
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793741243,
+          "title": "Plush Pepe",
+          "model": "Gucci Leap",
+          "pattern": "Moon Cross",
+          "backdrop": "Black",
+          "number": 777
+        }
+      ]
+    },
+    {
+      "documentId": 5341375767739642248,
+      "id": 7591501540,
+      "title": "фембой-парень @asuka4scape_developer"
+    },
+    {
+      "documentId": 5384437509281324514,
+      "id": 7856557891,
+      "title": "Основатель и главный разработчик Airis | Чат-менеджера",
+      "gifts": [
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793726717,
+          "title": "Plush Pepe",
+          "text": "Сиксевен",
+          "model": "Gucci Leap",
+          "pattern": "Skull",
+          "backdrop": "Black",
+          "number": 67
+        },
+        {
+          "giftId": 5170594532177215681,
+          "kind": "unique",
+          "date": 1793731269,
+          "model": "Pumpkin Latte",
+          "pattern": "Unicorn",
+          "backdrop": "Mystic Pearl",
+          "number": 41167,
+          "fromId": 7864640050
+        },
+        {
+          "giftId": 5832279504491381684,
+          "kind": "unique",
+          "date": 1793731285,
+          "model": "Dracula",
+          "pattern": "Tiki Mask",
+          "backdrop": "Sapphire",
+          "number": 89883,
+          "fromId": 7864640050
+        },
+        {
+          "giftId": 5998981470310368313,
+          "kind": "unique",
+          "date": 1793739033,
+          "title": "Moon Pendant",
+          "model": "Frozen Light",
+          "pattern": "Paw",
+          "backdrop": "Neon Blue",
+          "number": 67
+        },
+        {
+          "giftId": 5870784783948186838,
+          "kind": "unique",
+          "date": 1793744649,
+          "model": "Frundles",
+          "pattern": "Cat Mask",
+          "backdrop": "Pistachio",
+          "number": 56136,
+          "fromId": 7864640050
+        }
+      ]
+    },
+    {
+      "documentId": 5348056739692428633,
+      "id": 8751036886,
+      "title": "Drun @neosay",
+      "gifts": [
+        {
+          "giftId": 5775966332847654507,
+          "kind": "unique",
+          "date": 1793745517,
+          "title": "Myth Mask",
+          "model": "Anonymous",
+          "pattern": "Night Bats",
+          "backdrop": "Black",
+          "number": 555
+        },
+        {
+          "giftId": 5775966332847654507,
+          "kind": "unique",
+          "date": 1793745600,
+          "title": "Myth Mask",
+          "model": "Anonymous",
+          "pattern": "Night Bats",
+          "backdrop": "Black",
+          "number": 666
+        },
+        {
+          "giftId": 5775966332847654507,
+          "kind": "unique",
+          "date": 1793745712,
+          "title": "Myth Mask",
+          "model": "Anonymous",
+          "pattern": "Night Bats",
+          "backdrop": "Black",
+          "number": 444
+        }
+      ]
+    },
+    {
+      "documentId": 5341375767739642248,
+      "id": 8899688273,
+      "title": "2 akk druna @neosay",
+      "gifts": [
+        {
+          "giftId": 5782988952268964995,
+          "kind": "unique",
+          "date": 1793724091,
+          "model": "January",
+          "pattern": "Beetle",
+          "backdrop": "Midnight Blue",
+          "number": 73962,
+          "fromId": 7864640050
+        }
+      ]
+    },
+    {
+      "documentId": 5427075178637077932,
+      "id": 3965285630,
+      "title": "Офиц тгк",
+      "gifts": [
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793721001,
+          "title": "Plush Pepe",
+          "model": "Leonardo",
+          "pattern": "Tree of Life",
+          "backdrop": "Neon Blue",
+          "number": 67
+        }
+      ]
+    },
+    {
+      "documentId": 5426970467334402662,
+      "id": 1164775527,
+      "label": {
+        "kind": "developer",
+        "text": "Этот человек — разработчик VoidGram"
+      },
+      "title": "Дизайнер",
+      "gifts": [
+        {
+          "giftId": 5775966332847654507,
+          "kind": "unique",
+          "date": 1793748110,
+          "title": "Myth Mask",
+          "model": "Silver Face",
+          "pattern": "Night Bats",
+          "backdrop": "Black",
+          "number": 333
+        },
+        {
+          "giftId": 5879737836550226478,
+          "kind": "unique",
+          "date": 1793748149,
+          "title": "Mini Oscar",
+          "model": "Scream",
+          "pattern": "Two Katanas",
+          "backdrop": "Black",
+          "number": 444
+        },
+        {
+          "giftId": 5783075783622787539,
+          "kind": "unique",
+          "date": 1793748182,
+          "title": "Homemade Cake",
+          "model": "Naughty",
+          "pattern": "Clubs",
+          "backdrop": "Black",
+          "number": 555
+        },
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793748315,
+          "title": "Plush Pepe",
+          "model": "Sketchy",
+          "pattern": "Knight",
+          "backdrop": "Black",
+          "number": 666
+        },
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793748344,
+          "title": "Plush Pepe",
+          "model": "Gucci Leap",
+          "pattern": "Sparks",
+          "backdrop": "Black",
+          "number": 777
+        },
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793748374,
+          "title": "Plush Pepe",
+          "model": "Kung Fu Pepe",
+          "pattern": "Potion",
+          "backdrop": "Black",
+          "number": 888
+        }
+      ]
+    },
+    {
+      "id": 5516529307,
+      "label": {
+        "kind": "custom",
+        "text": "Ну тип покупает чет"
+      }
+    },
+    {
+      "id": 8882925656,
+      "label": {
+        "kind": "custom",
+        "text": "Дизайнер"
+      },
+      "documentId": 5426970467334402662,
+      "title": "Дизайнер 2",
+      "gifts": [
+        {
+          "giftId": 6003373314888696650,
+          "kind": "unique",
+          "date": 1793723925,
+          "title": "Candy Cane",
+          "text": "Секс с дедом",
+          "model": "Oblina",
+          "pattern": "Party Hat",
+          "backdrop": "Black",
+          "number": 67
+        },
+        {
+          "giftId": 5936013938331222567,
+          "kind": "unique",
+          "date": 1793725577,
+          "title": "Plush Pepe",
+          "text": "Сиксевен",
+          "model": "Gucci Leap",
+          "pattern": "Spades",
+          "backdrop": "Desert Sand",
+          "number": 148867
+        },
+        {
+          "giftId": 5936013938331222567,
+          "kind": "plain",
+          "date": 1793725663,
+          "text": "Сиксевен"
+        },
+        {
+          "giftId": 6012435906336654262,
+          "kind": "unique",
+          "date": 1793747917,
+          "title": "Snoop Cigar",
+          "model": "Dolla Rolla",
+          "pattern": "Brass Knuckles",
+          "backdrop": "Black",
+          "number": 666
+        },
+        {
+          "giftId": 5846226946928673709,
+          "kind": "unique",
+          "date": 1793748421,
+          "title": "Magic Potion",
+          "model": "Spooky Juice",
+          "pattern": "Shooting Star",
+          "backdrop": "Black",
+          "number": 666
+        },
+        {
+          "giftId": 5933629604416717361,
+          "kind": "unique",
+          "date": 1793748452,
+          "title": "Astral Shard",
+          "model": "Bogartite",
+          "pattern": "Vortex",
+          "backdrop": "Black",
+          "number": 999
+        }
+      ]
+    },
+    {
+      "documentId": 5341621229415575764,
+      "id": 1077198050,
+      "title": "(name) — удача дня"
+    },
+    {
+      "documentId": 5339207307471369690,
+      "id": 7502792642,
+      "title": "(name) — удача дня"
+    },
+    {
+      "documentId": 5341745298135854847,
+      "id": 8221692135,
+      "title": "(name) — удача дня"
+    },
+    {
+      "documentId": 5364290010969308352,
+      "id": 8756435372,
+      "label": {
+        "kind": "custom",
+        "text": "Дев, делает плагины"
+      },
+      "title": "Плагины"
+    },
+    {
+      "documentId": 5341275690706676955,
+      "id": 8491474242,
+      "title": "(name) — удача дня"
+    },
+    {
+      "id": 960948353,
+      "label": {
+        "kind": "sponsor",
+        "text": "Этот человек — спонсор VoidGram"
+      },
+      "documentId": 5199658352530991030,
+      "title": "Бустер"
+    },
+    {
+      "documentId": 5258253732356829621,
+      "id": 8051070361,
+      "label": {
+        "kind": "sponsor",
+        "text": "Этот человек — спонсор VoidGram"
+      },
+      "title": "Очень крутой"
+    },
+    {
+      "id": 8096731642,
+      "documentId": 5339369468256597109,
+      "title": "(name) — удача дня"
+    },
+    {
+      "id": 8540116432,
+      "documentId": 5339318718923026874,
+      "title": "(name) — удача дня"
+    },
+    {
+      "id": 6377184106,
+      "documentId": 5341319666876820999,
+      "title": "(name) — спонсор VoidGram",
+      "label": {
+        "kind": "sponsor",
+        "text": "Этот человек — спонсор VoidGram"
+      }
+    },
+    {
+      "id": 9016582571,
+      "documentId": 5271479804971981586,
+      "title": "Офиц бот остальное фейк"
+    },
+    {
+      "id": 5210300862,
+      "documentId": 5407123277430697376,
+      "title": "(name) — спонсор VoidGram"
+    },
+    {
+      "id": 7354910148,
+      "documentId": 5339207307471369690,
+      "title": "(name) — удача дня"
+    },
+    {
+      "id": 8651496333,
+      "documentId": 5339031797927784006,
+      "title": "(name) — удача дня"
+    },
+    {
+      "id": 7868481676,
+      "documentId": 5289793107435490700,
+      "title": "(name) — спонсор VoidGram",
+      "label": {
+        "kind": "sponsor",
+        "text": "Этот человек — спонсор VoidGram"
+      }
+    },
+    {
+      "id": 8613256620,
+      "documentId": 5339207307471369690,
+      "title": "(name) — удача дня"
+    },
+    {
+      "id": 8106244079,
+      "documentId": 5339236706522511703,
+      "title": "(name) — удача дня"
+    },
+    {
+      "id": 3834496161,
+      "label": {
+        "kind": "custom",
+        "text": "Чатик"
+      },
+      "documentId": 5427075178637077932,
+      "title": "Чатик"
+    },
+    {
+      "id": 673146683,
+      "label": {
+        "kind": "developer",
+        "text": "Этот человек — разработчик VoidGram"
+      }
+    }
+  ],
+  "version": 1
+}
