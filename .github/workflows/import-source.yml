@@ -16,13 +16,13 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Copy the existing VYROgram project
+      - name: Copy project files (workflow files are added separately)
         shell: bash
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
           git clone --depth=1 --branch main https://github.com/nadyadetala89-blip/VYROgram.git "$tmp/source"
-          rsync -a --delete --exclude='.git/' "$tmp/source/" "$GITHUB_WORKSPACE/"
+          rsync -a --delete --exclude='.git/' --exclude='.github/workflows/' "$tmp/source/" "$GITHUB_WORKSPACE/"
           git add --all
           if git diff --cached --quiet; then
             echo "The repositories already contain the same snapshot."
