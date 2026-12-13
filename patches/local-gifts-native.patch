@@ -1,0 +1,146 @@
+diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift
+--- a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift
++++ b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift
+@@ -1427,1 +1427,1 @@
+-private func ayuGiftListController(context: AccountContext, title: String, gifts: [StarGift.Gift], prices: [Int64: String], ribbons: [Int64: String], select: @escaping (StarGift.Gift) -> Void) -> ViewController {
++func ayuGiftListController(context: AccountContext, title: String, gifts: [StarGift.Gift], prices: [Int64: String], ribbons: [Int64: String], select: @escaping (StarGift.Gift) -> Void) -> ViewController {
+@@ -1448,6 +1448,35 @@
+     return ItemListController(context: context, state: signal)
+ }
+ 
++/// Opens Telegram's cached gift catalog and offers a local-only save or the original Stars flow.
++func ayuPresentLocalGiftCatalog(context: AccountContext, peerId: EnginePeer.Id) {
++    let ru = context.sharedContext.currentPresentationData.with { $0 }.strings.baseLanguageCode.hasPrefix("ru")
++    let _ = (context.engine.payments.cachedStarGifts() |> take(1) |> deliverOnMainQueue).startStandalone(next: { catalog in
++        let gifts: [StarGift.Gift] = (catalog ?? []).compactMap { item in
++            if case let .generic(gift) = item { return gift }
++            return nil
++        }.sorted { $0.price < $1.price }
++        guard !gifts.isEmpty else {
++            context.sharedContext.presentGlobalController(textAlertController(context: context, title: nil, text: ru ? "Telegram пока не предоставил каталог подарков." : "Telegram has not provided the gift catalog yet.", actions: [TextAlertAction(type: .defaultAction, title: "OK", action: {})]), nil)
++            return
++        }
++        let presentationData = context.sharedContext.currentPresentationData.with { $0 }
++        let prices = Dictionary(gifts.map { ($0.id, "# " + presentationStringsFormattedNumber($0.price, presentationData.dateTimeFormat.groupingSeparator)) }, uniquingKeysWith: { first, _ in first })
++        let controller = ayuGiftListController(context: context, title: ru ? "Подарки Telegram" : "Telegram Gifts", gifts: gifts, prices: prices, ribbons: [:], select: { gift in
++            let alert = textAlertController(context: context, title: gift.title, text: ru ? "Выбери действие с оригинальным подарком Telegram." : "Choose what to do with this original Telegram gift.", actions: [
++                TextAlertAction(type: .defaultAction, title: ru ? "Оплатить Local" : "Pay Local", action: {
++                    let record = VYROLocalGiftRecord(accountPeerId: context.account.peerId.id._internalGetInt64Value(), profilePeerId: peerId.id._internalGetInt64Value(), giftId: gift.id, title: gift.title, date: Int32(Date().timeIntervalSince1970))
++                    let saved = VYROLocalGiftStore.save(record)
++                    let text = saved ? (ru ? "Оплачено локально. Подарок сохранён только на этом устройстве; собеседник его не увидит." : "Paid locally. Saved only on this device; the other person will not see it.") : (ru ? "Не удалось сохранить подарок." : "Could not save the gift.")
++                    context.sharedContext.presentGlobalController(textAlertController(context: context, title: nil, text: text, actions: [TextAlertAction(type: .defaultAction, title: "OK", action: {})]), nil)
++                }),
++                TextAlertAction(type: .genericAction, title: ru ? "Оплатить Telegram Stars" : "Pay with Telegram Stars", action: {
++                    let store = GiftStoreScreen(context: context, peerId: peerId, gift: gift)
++                    context.sharedContext.presentGlobalController(store, nil)
++                }),
++                TextAlertAction(type: .genericAction, title: presentationData.strings.Common_Cancel, action: {})
++            ], actionLayout: .vertical)
++            context.sharedContext.presentGlobalController(alert, nil)
++        })
++        context.sharedContext.presentGlobalController(controller, nil)
++    })
++}
++
+ /// Telegram's own variants sheet for this gift: it previews the gift with the model, backdrop and
+ /// symbol picked there, and its button grants that combination. The number and signature come next.
+ private func ayuConfigureUnique(context: AccountContext, giftId: Int64, title: String?, number: Int32?, preset: [StarGift.UniqueGift.Attribute]?, present: @escaping (ViewController) -> Void, grant: @escaping ([String: Any]) -> Void) {
+@@ -603,6 +632,11 @@
+                 for (index, button) in AyuPluginUI.shared.profileButtons(peerId: pluginPeerId).enumerated() {
+                     items[currentPeerInfoSection]!.append(PeerInfoScreenActionItem(id: 9200 + index, text: button.title, color: .accent, action: {
+                         AyuPluginUI.send("profileButton", to: button.owner, ["buttonId": button.id, "peerId": String(pluginPeerId)])
+                     }))
+                 }
++                if user.botInfo == nil {
++                    items[currentPeerInfoSection]!.append(PeerInfoScreenActionItem(id: 9064, text: "🎁 " + (presentationData.strings.baseLanguageCode.hasPrefix("ru") ? "Отправить подарок" : "Send a gift"), color: .accent, action: {
++                        ayuPresentLocalGiftCatalog(context: context, peerId: user.id)
++                    }))
++                }
+                 // AyuGram local note about this person (this device only).
+                 if !AyuDecoyMode.isActive {
+                     let ru = presentationData.strings.baseLanguageCode.hasPrefix("ru")
+diff --git a/submodules/TelegramCore/Sources/AyuGram/VYROLocalGiftStore.swift b/submodules/TelegramCore/Sources/AyuGram/VYROLocalGiftStore.swift
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/submodules/TelegramCore/Sources/AyuGram/VYROLocalGiftStore.swift
+@@ -0,0 +1,79 @@
++import Foundation
++
++/// A local-only presentation of a Telegram gift. This is not a Telegram payment or message.
++public struct VYROLocalGiftRecord: Codable, Equatable {
++    public let id: String
++    public let accountPeerId: Int64
++    public let profilePeerId: Int64
++    public let giftId: Int64
++    public let title: String
++    public let date: Int32
++    public let model: String?
++    public let pattern: String?
++    public let backdrop: String?
++
++    public init(accountPeerId: Int64, profilePeerId: Int64, giftId: Int64, title: String,
++                date: Int32, model: String? = nil, pattern: String? = nil, backdrop: String? = nil) {
++        self.id = UUID().uuidString
++        self.accountPeerId = accountPeerId
++        self.profilePeerId = profilePeerId
++        self.giftId = giftId
++        self.title = String(title.prefix(96))
++        self.date = date
++        self.model = model
++        self.pattern = pattern
++        self.backdrop = backdrop
++    }
++
++    public var paymentStatus: String { return "Оплачено локально" }
++}
++
++/// Per-install storage. It never uploads records or calls Telegram's Stars/payment APIs.
++public enum VYROLocalGiftStore {
++    private static let key = "VYROgram.localGiftRecords.v1"
++    private static let maximumRecords = 1000
++    private static let lock = NSLock()
++
++    public static func records(accountPeerId: Int64, profilePeerId: Int64) -> [VYROLocalGiftRecord] {
++        lock.lock()
++        defer { lock.unlock() }
++        guard let data = UserDefaults.standard.data(forKey: key),
++              let all = try? JSONDecoder().decode([VYROLocalGiftRecord].self, from: data) else { return [] }
++        return all.filter { $0.accountPeerId == accountPeerId && $0.profilePeerId == profilePeerId }
++            .sorted { $0.date > $1.date }
++    }
++
++    @discardableResult
++    public static func save(_ record: VYROLocalGiftRecord) -> Bool {
++        lock.lock()
++        defer { lock.unlock() }
++        var all: [VYROLocalGiftRecord] = []
++        if let data = UserDefaults.standard.data(forKey: key),
++           let decoded = try? JSONDecoder().decode([VYROLocalGiftRecord].self, from: data) { all = decoded }
++        all.append(record)
++        if all.count > maximumRecords { all = Array(all.suffix(maximumRecords)) }
++        guard let data = try? JSONEncoder().encode(all) else { return false }
++        UserDefaults.standard.set(data, forKey: key)
++        return true
++    }
++
++    public static func delete(id: String) {
++        lock.lock()
++        defer { lock.unlock() }
++        guard let data = UserDefaults.standard.data(forKey: key),
++              let all = try? JSONDecoder().decode([VYROLocalGiftRecord].self, from: data) else { return }
++        let remaining = all.filter { $0.id != id }
++        guard let encoded = try? JSONEncoder().encode(remaining) else { return }
++        UserDefaults.standard.set(encoded, forKey: key)
++    }
++
++    public static func clear(accountPeerId: Int64) {
++        lock.lock()
++        defer { lock.unlock() }
++        guard let data = UserDefaults.standard.data(forKey: key),
++              let all = try? JSONDecoder().decode([VYROLocalGiftRecord].self, from: data) else { return }
++        let remaining = all.filter { $0.accountPeerId != accountPeerId }
++        guard let encoded = try? JSONEncoder().encode(remaining) else { return }
++        UserDefaults.standard.set(encoded, forKey: key)
++    }
++}
