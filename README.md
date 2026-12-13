@@ -1,4 +1,4 @@
-# VoidGram
+# VYROgram\n\n> Native gift integration: the profile now has a Telegram gift-catalog entry with separate Telegram Stars and device-local actions. The Local option is not a real payment and is not delivered to the other person. See [native gift implementation and limitations](docs/LOCAL_GIFTS_NATIVE_RU.md). The Swift patch still requires native build and device validation.\n
 
 VoidGram (formerly AyuGramm-IOS) is an unofficial Telegram client for iOS.
 
