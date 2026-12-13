@@ -4,7 +4,7 @@ diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/Ay
 @@ -1422,1 +1422,1 @@
 -private func ayuGiftListController(context: AccountContext, title: String, gifts: [StarGift.Gift], prices: [Int64: String], ribbons: [Int64: String], select: @escaping (StarGift.Gift) -> Void) -> ViewController {
 +func ayuGiftListController(context: AccountContext, title: String, gifts: [StarGift.Gift], prices: [Int64: String], ribbons: [Int64: String], select: @escaping (StarGift.Gift) -> Void) -> ViewController {
-@@ -1442,6 +1442,35 @@
+@@ -1442,6 +1442,40 @@
      return ItemListController(context: context, state: signal)
  }
  
@@ -45,7 +45,7 @@ diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/Ay
  /// Telegram's own variants sheet for this gift: it previews the gift with the model, backdrop and
  /// symbol picked there, and its button grants that combination. The number and signature come next.
  private func ayuConfigureUnique(context: AccountContext, giftId: Int64, title: String?, number: Int32?, preset: [StarGift.UniqueGift.Attribute]?, present: @escaping (ViewController) -> Void, grant: @escaping ([String: Any]) -> Void) {
-@@ -828,4 +828,9 @@
+@@ -828,8 +828,13 @@
                  for (index, button) in AyuPluginUI.shared.profileButtons(peerId: pluginPeerId).enumerated() {
                      items[currentPeerInfoSection]!.append(PeerInfoScreenActionItem(id: 9200 + index, text: button.title, color: .accent, action: {
                          AyuPluginUI.send("profileButton", to: button.owner, ["buttonId": button.id, "peerId": String(pluginPeerId)])
