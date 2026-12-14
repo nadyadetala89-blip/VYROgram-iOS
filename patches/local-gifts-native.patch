@@ -42,6 +42,9 @@ diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/Ay
  /// Telegram's own variants sheet for this gift: it previews the gift with the model, backdrop and
  /// symbol picked there, and its button grants that combination. The number and signature come next.
  private func ayuConfigureUnique(context: AccountContext, giftId: Int64, title: String?, number: Int32?, preset: [StarGift.UniqueGift.Attribute]?, present: @escaping (ViewController) -> Void, grant: @escaping ([String: Any]) -> Void) {
+diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoProfileItems.swift b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoProfileItems.swift
+--- a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoProfileItems.swift
++++ b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoProfileItems.swift
 @@ -828,8 +828,13 @@
                  for (index, button) in AyuPluginUI.shared.profileButtons(peerId: pluginPeerId).enumerated() {
                      items[currentPeerInfoSection]!.append(PeerInfoScreenActionItem(id: 9200 + index, text: button.title, color: .accent, action: {
