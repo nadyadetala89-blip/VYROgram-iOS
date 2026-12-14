@@ -1,0 +1,3 @@
+Requested native iOS release build for VYROgram.
+Configuration: release_arm64
+Triggered by the project owner on 2026-12-14.
