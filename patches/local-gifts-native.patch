@@ -1,9 +1,6 @@
 diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift
 --- a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift
 +++ b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift
-@@ -1422,1 +1422,1 @@
--private func ayuGiftListController(context: AccountContext, title: String, gifts: [StarGift.Gift], prices: [Int64: String], ribbons: [Int64: String], select: @escaping (StarGift.Gift) -> Void) -> ViewController {
-+func ayuGiftListController(context: AccountContext, title: String, gifts: [StarGift.Gift], prices: [Int64: String], ribbons: [Int64: String], select: @escaping (StarGift.Gift) -> Void) -> ViewController {
 @@ -1442,6 +1442,40 @@
      return ItemListController(context: context, state: signal)
  }
