@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="voidgram_icon_background">#212121</color>
+    <color name="voidgram_icon_background">#5E35B1</color>
+    <color name="vyrogram_primary">#7C4DFF</color>
+    <color name="vyrogram_on_primary">#FFFFFF</color>
+    <color name="vyrogram_primary_container">#E9DDFF</color>
+    <color name="vyrogram_on_primary_container">#21005D</color>
+    <color name="vyrogram_secondary">#625B71</color>
+    <color name="vyrogram_surface">#FFFBFE</color>
+    <color name="vyrogram_surface_dark">#141218</color>
+    <color name="vyrogram_outline">#79747E</color>
 </resources>
