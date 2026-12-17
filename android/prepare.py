@@ -54,11 +54,11 @@ def main():
         subprocess.run(["git", "apply", "--recount", "--check", str(patch)], cwd=source, check=True)
         subprocess.run(["git", "apply", "--recount", str(patch)], cwd=source, check=True)
 
-    # Launcher icons (VoidGram, Blue, Graphite) and colours: the standalone APK and the icon picker.
+    # Launcher icons (VYROgram, Blue, Graphite) and colours: the standalone APK and the icon picker.
     shutil.copytree(ANDROID / "res", source / "TMessagesProj_AppStandalone/src/main/res", dirs_exist_ok=True)
     shutil.copytree(ANDROID / "res-main", source / "TMessagesProj/src/main/res", dirs_exist_ok=True)
 
-    # Easter egg (Settings → VoidGram → Other): @natsuk1n_dev's music, shared with iOS.
+    # Easter egg (Settings → VYROgram → Other): @natsuk1n_dev's music, shared with iOS.
     raw = source / "TMessagesProj/src/main/res/raw"
     raw.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "assets/easter/NatsukinMusic.mp3", raw / "voidgram_natsukin_music.mp3")
@@ -80,11 +80,11 @@ def main():
         text = re.sub(r'(<string name="AppName">)[^<]*(</string>)', rf"\g<1>{APP_NAME}\g<2>", text)
         text = re.sub(r'(<string name="AppNameBeta">)[^<]*(</string>)', rf"\g<1>{APP_NAME} Beta\g<2>", text)
         if strings.parent.name == "values":
-            for name, title in (("AppIconDefault", "VoidGram"), ("AppIconVintage", "VYROgram Blue"), ("AppIconAqua", "VYROgram Graphite")):
+            for name, title in (("AppIconDefault", "VYROgram"), ("AppIconVintage", "VYROgram Blue"), ("AppIconAqua", "VYROgram Graphite")):
                 text = re.sub(rf'(<string name="{name}">)[^<]*(</string>)', rf"\g<1>{title}\g<2>", text)
         strings.write_text(text, encoding="utf-8")
 
-    # VoidGram's own API credentials; no update prompts that would install Telegram's APK over it.
+    # VYROgram's own API credentials; no update prompts that would install Telegram's APK over it.
     build_vars = source / "TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java"
     api_id = os.environ.get("TELEGRAM_API_ID", "").strip()
     api_hash = os.environ.get("TELEGRAM_API_HASH", "").strip()
@@ -99,7 +99,7 @@ def main():
     replace_once(build_vars, r'public static String PLAYSTORE_APP_URL = "[^"]*";', 'public static String PLAYSTORE_APP_URL = "https://github.com/nadyadetala89-blip/VYROgram-iOS/releases/latest";')
 
     # Google services needs a client entry for every application id; push notifications go through
-    # Telegram's Firebase project and do not reach a different id, so they stay off in VoidGram.
+    # Telegram's Firebase project and do not reach a different id, so they stay off in VYROgram.
     for module in ("TMessagesProj_AppStandalone", "TMessagesProj_App", "TMessagesProj_AppHuawei", "TMessagesProj"):
         services = source / module / "google-services.json"
         if not services.exists():
