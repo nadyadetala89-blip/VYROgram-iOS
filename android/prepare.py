@@ -80,7 +80,7 @@ def main():
         text = re.sub(r'(<string name="AppName">)[^<]*(</string>)', rf"\g<1>{APP_NAME}\g<2>", text)
         text = re.sub(r'(<string name="AppNameBeta">)[^<]*(</string>)', rf"\g<1>{APP_NAME} Beta\g<2>", text)
         if strings.parent.name == "values":
-            for name, title in (("AppIconDefault", "VoidGram"), ("AppIconVintage", "VoidGram Blue"), ("AppIconAqua", "VoidGram Graphite")):
+            for name, title in (("AppIconDefault", "VoidGram"), ("AppIconVintage", "VYROgram Blue"), ("AppIconAqua", "VYROgram Graphite")):
                 text = re.sub(rf'(<string name="{name}">)[^<]*(</string>)', rf"\g<1>{title}\g<2>", text)
         strings.write_text(text, encoding="utf-8")
 
