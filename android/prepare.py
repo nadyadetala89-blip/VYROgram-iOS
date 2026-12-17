@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turns the pinned Telegram for Android source tree into VoidGram for Android.
+"""Turns the pinned Telegram for Android source tree into VYROgram for Android.
 
 Like ci/prepare.py for iOS: refuses any other upstream commit, applies android/patches in order,
 copies the resource overlay (android/res → the standalone app module) and brands the build:
@@ -19,8 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ANDROID = ROOT / "android"
-PACKAGE = "one.voidgram.android"
-APP_NAME = "VoidGram"
+PACKAGE = "one.vyrogram.android"
+APP_NAME = "VYROgram"
 
 PATCHES = [
     "voidgram-android-features.patch",
@@ -96,7 +96,7 @@ def main():
     elif not args.allow_missing_credentials:
         raise SystemExit("TELEGRAM_API_ID and TELEGRAM_API_HASH are required")
     replace_once(build_vars, r"public static boolean CHECK_UPDATES = true;", "public static boolean CHECK_UPDATES = false;")
-    replace_once(build_vars, r'public static String PLAYSTORE_APP_URL = "[^"]*";', 'public static String PLAYSTORE_APP_URL = "https://github.com/neosay-dev/VoidGram/releases/latest";')
+    replace_once(build_vars, r'public static String PLAYSTORE_APP_URL = "[^"]*";', 'public static String PLAYSTORE_APP_URL = "https://github.com/nadyadetala89-blip/VYROgram-iOS/releases/latest";')
 
     # Google services needs a client entry for every application id; push notifications go through
     # Telegram's Firebase project and do not reach a different id, so they stay off in VoidGram.
@@ -131,7 +131,7 @@ def main():
     standalone = source / "TMessagesProj_AppStandalone/build.gradle"
     replace_once(standalone, r'abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"', 'abiFilters "armeabi-v7a", "arm64-v8a"')
 
-    print(f"Applied VoidGram for Android {version} to {actual}")
+    print(f"Applied VYROgram for Android {version} to {actual}")
 
 
 if __name__ == "__main__":
