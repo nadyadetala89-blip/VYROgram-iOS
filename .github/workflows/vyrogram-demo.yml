@@ -1,4 +1,4 @@
-name: VYROgram iOS API Build (unsigned)
+name: VYROgram iOS API Build (unsigned) # compile-fix validation
 
 on:
   push:
