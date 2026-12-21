@@ -4,7 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'ci/prepare.py'
+      - 'ci/**'
+      - 'assets/**'
+      - 'plugins/**'
+      - 'tools/**'
       - '.github/workflows/vyrogram-demo.yml'
       - 'patches/**'
       - 'upstream.json'
