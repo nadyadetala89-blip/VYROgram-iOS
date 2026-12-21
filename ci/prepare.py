@@ -69,7 +69,7 @@ peer_info_icons = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoSc
 # closing brace: upstream may add more icon cases or statements around this switch.
 peer_info_text = peer_info_icons.read_text()
 accessibility_anchor = "                self.iconButtonNode.accessibilityLabel = presentationData.strings.Profile_SendGift\n"
-accessibility_start = peer_info_text.find("            switch icon:", peer_info_text.find("self.iconButtonNode.isHidden = false"))
+accessibility_start = peer_info_text.find("            switch icon {", peer_info_text.find("self.iconButtonNode.isHidden = false"))
 accessibility_end = peer_info_text.find("self.iconButtonNode.accessibilityTraits = .button", accessibility_start)
 if accessibility_start < 0 or accessibility_end < 0:
     raise SystemExit(f"Could not locate the icon accessibility switch in {peer_info_icons}")
