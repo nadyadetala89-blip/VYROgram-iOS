@@ -68,13 +68,13 @@ peer_info_icons = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoSc
 # Add the accessibility branch by anchoring to a stable statement rather than the
 # closing brace: upstream may add more icon cases or statements around this switch.
 peer_info_text = peer_info_icons.read_text()
-accessibility_anchor = "                self.iconButtonNode.accessibilityLabel = presentationData.strings.Profile_SendGift\\n"
+accessibility_anchor = "                self.iconButtonNode.accessibilityLabel = presentationData.strings.Profile_SendGift\n"
 if "case .calendar:" not in peer_info_text:
     if accessibility_anchor not in peer_info_text:
         raise SystemExit(f"Could not locate the gift accessibility label in {peer_info_icons}")
     peer_info_icons.write_text(peer_info_text.replace(
         accessibility_anchor,
-        accessibility_anchor + "            case .calendar:\\n                self.iconButtonNode.accessibilityLabel = nil\\n",
+        accessibility_anchor + "            case .calendar:\n                self.iconButtonNode.accessibilityLabel = nil\n",
         1
     ))
 
