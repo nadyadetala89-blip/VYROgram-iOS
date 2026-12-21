@@ -25,6 +25,13 @@ for patch in patches:
     if patch.name == "voidgram-port.patch":
         # The pinned upstream already declares tabBarBottomInset later in updateImpl.
         patch_text = patch.read_text()
+        # The pinned upstream already declares inputPanelsInset. Remove both
+        # demo-only duplicate declarations from the patch before applying it.
+        patch_text = "".join(
+            line for line in patch_text.splitlines(keepends=True)
+            if not line.startswith("+        let inputPanelsInset: CGFloat")
+            and not line.startswith("+        // Демо-ролик (узкое окно): нижние контролы ближе к низу.")
+        )
         patch_text = patch_text.replace(
             "+        var tabBarBottomInset: CGFloat = panelsBottomInset\n"
             "+        if sidePlacement == nil {\n"
@@ -95,19 +102,21 @@ if "case .calendar:" not in accessibility_switch:
 # Keep the Contacts tab but remove the unsupported callback assignments added by the port.
 root_controller = source / "submodules/TelegramUI/Sources/TelegramRootController.swift"
 root_text = root_controller.read_text()
-root_text = root_text.replace(
-    "        contactsController.switchToChatsController = {  [weak self] in\\n"
-    "            self?.openChatsController(activateSearch: false)\\n"
-    "        }\\n",
-    ""
-)
-root_text = root_text.replace(
-    "                contactsController.switchToChatsController = { [weak self] in\\n"
-    "                    self?.openChatsController(activateSearch: false)\\n"
-    "                }\\n",
-    ""
-)
-root_controller.write_text(root_text)
+# Remove callback assignments that do not exist on ContactsController in this revision.
+root_lines = root_text.splitlines(keepends=True)
+clean_root_lines = []
+skip_callback = False
+for line in root_lines:
+    if "contactsController.switchToChatsController =" in line:
+        skip_callback = True
+        continue
+    if skip_callback:
+        if line.strip() == "}":
+            skip_callback = False
+        continue
+    clean_root_lines.append(line)
+root_text = "".join(clean_root_lines)
+
 
 local_gifts = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift"
 replace_once(
