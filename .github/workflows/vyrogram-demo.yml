@@ -1,4 +1,5 @@
 name: VYROgram iOS API Build (unsigned) # compile-fix validation 2
+# VYROGRAM_BUILD_TRIGGER: rebuild after source cleanup fix
 
 on:
   push:
