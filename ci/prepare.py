@@ -116,6 +116,7 @@ for line in root_lines:
         continue
     clean_root_lines.append(line)
 root_text = "".join(clean_root_lines)
+root_controller.write_text(root_text)
 
 
 local_gifts = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift"
