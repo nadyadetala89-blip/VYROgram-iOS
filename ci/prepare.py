@@ -69,14 +69,20 @@ peer_info_icons = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoSc
 # closing brace: upstream may add more icon cases or statements around this switch.
 peer_info_text = peer_info_icons.read_text()
 accessibility_anchor = "                self.iconButtonNode.accessibilityLabel = presentationData.strings.Profile_SendGift\n"
-if "case .calendar:" not in peer_info_text:
-    if accessibility_anchor not in peer_info_text:
+accessibility_start = peer_info_text.find("            switch icon:", peer_info_text.find("self.iconButtonNode.isHidden = false"))
+accessibility_end = peer_info_text.find("self.iconButtonNode.accessibilityTraits = .button", accessibility_start)
+if accessibility_start < 0 or accessibility_end < 0:
+    raise SystemExit(f"Could not locate the icon accessibility switch in {peer_info_icons}")
+accessibility_switch = peer_info_text[accessibility_start:accessibility_end]
+if "case .calendar:" not in accessibility_switch:
+    if accessibility_anchor not in accessibility_switch:
         raise SystemExit(f"Could not locate the gift accessibility label in {peer_info_icons}")
-    peer_info_icons.write_text(peer_info_text.replace(
+    peer_info_text = peer_info_text.replace(
         accessibility_anchor,
         accessibility_anchor + "            case .calendar:\n                self.iconButtonNode.accessibilityLabel = nil\n",
         1
-    ))
+    )
+    peer_info_icons.write_text(peer_info_text)
 
 local_gifts = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift"
 replace_once(
