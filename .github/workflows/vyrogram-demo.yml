@@ -1,6 +1,13 @@
 name: VYROgram iOS API Build (unsigned)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'ci/prepare.py'
+      - '.github/workflows/vyrogram-demo.yml'
+      - 'patches/**'
+      - 'upstream.json'
   workflow_dispatch:
     inputs:
       configuration:
