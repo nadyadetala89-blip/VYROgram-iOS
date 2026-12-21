@@ -1,0 +1,86 @@
+name: VYROgram iOS Demo (no Telegram API)
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Build configuration
+        type: choice
+        default: debug_arm64
+        options:
+          - debug_arm64
+          - release_arm64
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vyrogram-ios-demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  demo:
+    runs-on: xcode-27
+    timeout-minutes: 240
+    env:
+      PYTHONUNBUFFERED: "1"
+      AYU_SKIP_DSYM: "1"
+      CONFIGURATION: ${{ inputs.configuration || 'debug_arm64' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Select pinned Xcode
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_27.1.app/Contents/Developer
+          xcodebuild -version
+          sw_vers
+          df -h
+
+      - name: Verify macOS build dependencies
+        run: bash ci/prepare_macos.sh
+
+      - name: Fetch pinned Telegram source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, subprocess
+          pin = json.load(open('upstream.json'))
+          subprocess.run(['git', 'init', 'telegram'], check=True)
+          subprocess.run(['git', '-C', 'telegram', 'remote', 'add', 'origin', pin['repository']], check=True)
+          subprocess.run(['git', '-C', 'telegram', 'fetch', '--depth=1', 'origin', pin['commit']], check=True)
+          subprocess.run(['git', '-C', 'telegram', 'checkout', '--detach', 'FETCH_HEAD'], check=True)
+          PY
+
+      - name: Apply VYROgram port and run source checks
+        run: |
+          set -euo pipefail
+          python3 ci/prepare.py telegram
+          git -C telegram diff --check
+          python3 -m unittest discover -s ci/tests -p 'test_*.py'
+          python3 ci/preflight.py telegram
+          python3 ci/test_models.py telegram | tee "$RUNNER_TEMP/vyrogram-demo-tests.log"
+
+      - name: Fetch pinned native dependencies
+        run: |
+          set -euo pipefail
+          git -C telegram submodule update --init --recursive --jobs=8 --depth=1 \
+            || git -C telegram submodule update --init --recursive --jobs=8
+
+      - name: Build unsigned demo IPA without Telegram API credentials
+        run: |
+          set -euo pipefail
+          unset TELEGRAM_API_ID TELEGRAM_API_HASH
+          python3 -u ci/build.py telegram --phase port --configuration "$CONFIGURATION"
+
+      - name: Upload demo IPA and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: VYROgram-iOS-Demo-${{ github.run_number }}
+          path: |
+            telegram/artifacts/port/*.ipa
+            telegram/artifacts/port/manifest.json
+            telegram/artifacts/port/build.log
+            ${{ runner.temp }}/vyrogram-demo-tests.log
+          if-no-files-found: ignore
+          retention-days: 7
