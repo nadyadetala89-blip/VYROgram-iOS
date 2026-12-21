@@ -1,4 +1,4 @@
-name: VYROgram iOS Demo (no Telegram API)
+name: VYROgram iOS API Build (unsigned)
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: vyrogram-ios-demo-${{ github.ref }}
+  group: vyrogram-ios-api-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -66,17 +66,19 @@ jobs:
           git -C telegram submodule update --init --recursive --jobs=8 --depth=1 \
             || git -C telegram submodule update --init --recursive --jobs=8
 
-      - name: Build unsigned demo IPA without Telegram API credentials
+      - name: Build unsigned IPA with repository Telegram API secrets
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
         run: |
           set -euo pipefail
-          unset TELEGRAM_API_ID TELEGRAM_API_HASH
           python3 -u ci/build.py telegram --phase port --configuration "$CONFIGURATION"
 
       - name: Upload demo IPA and diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: VYROgram-iOS-Demo-${{ github.run_number }}
+          name: VYROgram-iOS-API-${{ github.run_number }}
           path: |
             telegram/artifacts/port/*.ipa
             telegram/artifacts/port/manifest.json
