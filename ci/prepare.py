@@ -65,11 +65,18 @@ def replace_once(path: Path, old: str, new: str) -> None:
     path.write_text(text.replace(old, new, 1))
 
 peer_info_icons = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/ListItems/PeerInfoScreenLabeledValueItem.swift"
-replace_once(
-    peer_info_icons,
-    "            case .premiumGift:\\n                self.iconButtonNode.accessibilityLabel = presentationData.strings.Profile_SendGift\\n            }",
-    "            case .premiumGift:\\n                self.iconButtonNode.accessibilityLabel = presentationData.strings.Profile_SendGift\\n            case .calendar:\\n                self.iconButtonNode.accessibilityLabel = nil\\n            }"
-)
+# Add the accessibility branch by anchoring to a stable statement rather than the
+# closing brace: upstream may add more icon cases or statements around this switch.
+peer_info_text = peer_info_icons.read_text()
+accessibility_anchor = "                self.iconButtonNode.accessibilityLabel = presentationData.strings.Profile_SendGift\\n"
+if "case .calendar:" not in peer_info_text:
+    if accessibility_anchor not in peer_info_text:
+        raise SystemExit(f"Could not locate the gift accessibility label in {peer_info_icons}")
+    peer_info_icons.write_text(peer_info_text.replace(
+        accessibility_anchor,
+        accessibility_anchor + "            case .calendar:\\n                self.iconButtonNode.accessibilityLabel = nil\\n",
+        1
+    ))
 
 local_gifts = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift"
 replace_once(
