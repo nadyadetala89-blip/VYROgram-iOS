@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import tempfile
 from port_sources import missing_port_sources
 
 parser = argparse.ArgumentParser()
@@ -21,8 +22,40 @@ patches = [
     root / "patches" / "local-gifts-native.patch",
 ]
 for patch in patches:
-    subprocess.run(["git", "apply", "--recount", "--check", str(patch)], cwd=source, check=True)
-    subprocess.run(["git", "apply", "--recount", str(patch)], cwd=source, check=True)
+    if patch.name == "voidgram-port.patch":
+        # The pinned upstream already declares tabBarBottomInset later in updateImpl.
+        patch_text = patch.read_text()
+        patch_text = patch_text.replace(
+            "+        var tabBarBottomInset: CGFloat = panelsBottomInset\n"
+            "+        if sidePlacement == nil {\n"
+            "+            tabBarBottomInset += CGFloat(params.ayuLift)\n"
+            "+        }\n",
+            ""
+        )
+        patch_text = patch_text.replace(
+            "@@ -220,6 +290,10 @@ final class TabBarControllerNode: ASDisplayNode {",
+            "@@ -220,6 +290,6 @@ final class TabBarControllerNode: ASDisplayNode {"
+        )
+        # The pinned Telegram source requires isLoading in this initializer.
+        patch_text = patch_text.replace(
+            "+                        isSummarized: originalArguments.isSummarized,\n"
+            "+                        parentMessage: originalArguments.parentMessage,",
+            "+                        isSummarized: originalArguments.isSummarized,\n"
+            "+                        isLoading: originalArguments.isLoading,\n"
+            "+                        parentMessage: originalArguments.parentMessage,"
+        )
+        patch_text = patch_text.replace("@@ -199,10 +211,48 @@", "@@ -199,10 +211,49 @@")
+        with tempfile.NamedTemporaryFile("w", suffix=".patch", delete=False) as handle:
+            handle.write(patch_text)
+            patched_file = Path(handle.name)
+        try:
+            subprocess.run(["git", "apply", "--recount", "--check", str(patched_file)], cwd=source, check=True)
+            subprocess.run(["git", "apply", "--recount", str(patched_file)], cwd=source, check=True)
+        finally:
+            patched_file.unlink(missing_ok=True)
+    else:
+        subprocess.run(["git", "apply", "--recount", "--check", str(patch)], cwd=source, check=True)
+        subprocess.run(["git", "apply", "--recount", str(patch)], cwd=source, check=True)
 
 # The largest in-app logo is 100 pt (AyuSettingsHeaderItem); the icon picker is
 # at most 72 pt. Ship 300 px previews for 3x screens instead of decoding 1254 px
