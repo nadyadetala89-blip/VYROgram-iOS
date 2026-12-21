@@ -4,16 +4,6 @@ name: Native iOS port
 # download, so most source errors fail within a few minutes. Pushes to main that touch
 # the port start an optimized release_arm64 build; documentation-only pushes do not.
 on:
-  push:
-    branches: [main]
-    paths:
-      - patches/**
-      - assets/**
-      - ci/**
-      - plugins/**
-      - tools/**
-      - upstream.json
-      - .github/workflows/build.yml
   workflow_dispatch:
     inputs:
       configuration:
