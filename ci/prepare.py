@@ -57,6 +57,27 @@ for patch in patches:
         subprocess.run(["git", "apply", "--recount", "--check", str(patch)], cwd=source, check=True)
         subprocess.run(["git", "apply", "--recount", str(patch)], cwd=source, check=True)
 
+# Apply small compatibility fixes for the pinned Telegram Swift sources after both patches.
+def replace_once(path: Path, old: str, new: str) -> None:
+    text = path.read_text()
+    if old not in text:
+        raise SystemExit(f"Expected source pattern not found in {path}: {old[:120]!r}")
+    path.write_text(text.replace(old, new, 1))
+
+peer_info_icons = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/ListItems/PeerInfoScreenLabeledValueItem.swift"
+replace_once(
+    peer_info_icons,
+    "            case .premiumGift:\\n                self.iconButtonNode.accessibilityLabel = presentationData.strings.Profile_SendGift\\n            }",
+    "            case .premiumGift:\\n                self.iconButtonNode.accessibilityLabel = presentationData.strings.Profile_SendGift\\n            case .calendar:\\n                self.iconButtonNode.accessibilityLabel = nil\\n            }"
+)
+
+local_gifts = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift"
+replace_once(
+    local_gifts,
+    "giftId: gift.id, title: gift.title, date:",
+    'giftId: gift.id, title: gift.title ?? (ru ? "Подарок" : "Gift"), date:'
+)
+
 # The largest in-app logo is 100 pt (AyuSettingsHeaderItem); the icon picker is
 # at most 72 pt. Ship 300 px previews for 3x screens instead of decoding 1254 px
 # launcher artwork in these rows. Icon Composer keeps its full-size originals.
