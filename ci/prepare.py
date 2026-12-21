@@ -45,6 +45,13 @@ for patch in patches:
             "+                        parentMessage: originalArguments.parentMessage,"
         )
         patch_text = patch_text.replace("@@ -199,10 +211,48 @@", "@@ -199,10 +211,49 @@")
+        # The pinned source already declares inputPanelsInset in this layout scope.
+        patch_text = patch_text.replace(
+            "+        // Демо-ролик (узкое окно): нижние контролы ближе к низу.\\n"
+            "+        let inputPanelsInset: CGFloat = conceptsDemoWindowHeightReduction > 0.0 ? 2.0 : 8.0\\n",
+            ""
+        )
+        patch_text = patch_text.replace("@@ -2435,6 +2454,8 @@", "@@ -2435,6 +2454,6 @@")
         with tempfile.NamedTemporaryFile("w", suffix=".patch", delete=False) as handle:
             handle.write(patch_text)
             patched_file = Path(handle.name)
@@ -83,6 +90,24 @@ if "case .calendar:" not in accessibility_switch:
         1
     )
     peer_info_icons.write_text(peer_info_text)
+
+# ContactsController in the pinned Telegram revision has no tab-switch callback.
+# Keep the Contacts tab but remove the unsupported callback assignments added by the port.
+root_controller = source / "submodules/TelegramUI/Sources/TelegramRootController.swift"
+root_text = root_controller.read_text()
+root_text = root_text.replace(
+    "        contactsController.switchToChatsController = {  [weak self] in\\n"
+    "            self?.openChatsController(activateSearch: false)\\n"
+    "        }\\n",
+    ""
+)
+root_text = root_text.replace(
+    "                contactsController.switchToChatsController = { [weak self] in\\n"
+    "                    self?.openChatsController(activateSearch: false)\\n"
+    "                }\\n",
+    ""
+)
+root_controller.write_text(root_text)
 
 local_gifts = source / "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/AyuBadgeEditor.swift"
 replace_once(
